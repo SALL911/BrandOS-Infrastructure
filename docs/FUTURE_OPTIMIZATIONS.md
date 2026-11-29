@@ -163,7 +163,7 @@ microservice。屬「研究專案」性質，不阻擋 production roadmap。
 
 未來真要做 GPU 推論：**不要復活這份**，而是選一個 runtime（Python OR Node，不要兩種）、一個 host（RunPod / Lambda Labs / Fly machines GPU tier），寫新的 microservice 對接 live `apps/orchestrator/` API。本資料夾可保留當 brand-scoring 數學的參考（見 `examples/brand_scoring_example.py`）。
 
-詳見 `private/archived/README.md`。
+已於 2026-11 自 repo 移除，可由 git 歷史還原。
 
 ---
 

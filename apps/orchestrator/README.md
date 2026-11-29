@@ -35,8 +35,7 @@ apps/orchestrator/
 │   └── api-client-react/    React Query hooks (codegen target)
 ├── artifacts/
 │   ├── api-server/          Express API
-│   ├── brandos/             Vite + React dashboard (8 pages)
-│   └── mockup-sandbox/      UI prototype playground
+│   └── brandos/             Vite + React dashboard (8 pages)
 ├── scripts/                 Workspace bootstrap utilities
 ├── pnpm-workspace.yaml      Workspace + catalog + supply-chain policy
 └── tsconfig.base.json       Shared TS config
