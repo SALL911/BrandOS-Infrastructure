@@ -1,8 +1,8 @@
 import type { FakeReport } from "./fake-data";
 
-const INK = "#0B0F19";
-const ACCENT = "#FFD24A";
-const MUTED = "#6B7280";
+const INK = "#1C2A22";
+const ACCENT = "#DCE0C8";
+const MUTED = "#4A5C50";
 
 function row(label: string, value: string): string {
   return `<tr>
@@ -43,11 +43,11 @@ export function renderReportEmail(report: FakeReport): {
   const html = `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#f7f7f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;color:${INK};">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f7f7f7;padding:32px 16px;">
+<body style="margin:0;padding:0;background:#F0F2EE;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;color:${INK};">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F0F2EE;padding:32px 16px;">
     <tr><td align="center">
-      <table width="560" cellpadding="0" cellspacing="0" style="background:#fff;max-width:560px;">
-        <tr><td style="padding:24px 32px;border-bottom:1px solid #eee;">
+      <table width="560" cellpadding="0" cellspacing="0" style="background:#FFFFFF;max-width:560px;">
+        <tr><td style="padding:24px 32px;border-bottom:1px solid #E4EAE4;">
           <p style="margin:0;font-size:11px;letter-spacing:0.12em;color:${MUTED};text-transform:uppercase;">
             Symcio · AI Visibility Intelligence
           </p>
@@ -57,12 +57,12 @@ export function renderReportEmail(report: FakeReport): {
         </td></tr>
 
         <tr><td style="padding:24px 32px;">
-          <div style="background:${INK};color:#fff;padding:18px 20px;margin-bottom:20px;">
+          <div style="background:${INK};color:#FFFFFF;padding:18px 20px;margin-bottom:20px;">
             <p style="margin:0;font-size:11px;letter-spacing:0.12em;color:${ACCENT};text-transform:uppercase;">
               ABVI Composite Score
             </p>
             <p style="margin:6px 0 0;font-size:40px;font-weight:600;">
-              ${report.composite_score}<span style="font-size:18px;color:#888;">/100</span>
+              ${report.composite_score}<span style="font-size:18px;color:#8A9890;">/100</span>
               <span style="display:inline-block;margin-left:12px;padding:4px 10px;background:${ACCENT};color:${INK};font-size:12px;font-weight:600;">${report.band}</span>
             </p>
           </div>
@@ -71,7 +71,7 @@ export function renderReportEmail(report: FakeReport): {
             ${report.summary}
           </p>
 
-          <table width="100%" style="border-top:1px solid #eee;margin-top:12px;">
+          <table width="100%" style="border-top:1px solid #E4EAE4;margin-top:12px;">
             ${row("Brand", report.brand)}
             ${row("Mention Rate", `${report.mention_rate_pct}%（測試四引擎 × 多 prompt）`)}
             ${row("Composite Band", report.band)}
@@ -81,7 +81,7 @@ export function renderReportEmail(report: FakeReport): {
           <h2 style="margin:28px 0 10px;font-size:14px;letter-spacing:0.12em;color:${MUTED};text-transform:uppercase;">
             四引擎結果
           </h2>
-          <table width="100%" style="border-top:1px solid #eee;">
+          <table width="100%" style="border-top:1px solid #E4EAE4;">
             ${engineRows}
           </table>
 
@@ -90,7 +90,7 @@ export function renderReportEmail(report: FakeReport): {
           </h2>
           <div>${competitorsHtml}</div>
 
-          <div style="margin-top:32px;padding:20px;background:#FAFAFA;border-left:3px solid ${ACCENT};">
+          <div style="margin-top:32px;padding:20px;background:#FAFBF9;border-left:3px solid ${ACCENT};">
             <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.12em;color:${MUTED};text-transform:uppercase;">
               下一步
             </p>
@@ -104,7 +104,7 @@ export function renderReportEmail(report: FakeReport): {
           </div>
         </td></tr>
 
-        <tr><td style="padding:16px 32px;border-top:1px solid #eee;color:${MUTED};font-size:11px;">
+        <tr><td style="padding:16px 32px;border-top:1px solid #E4EAE4;color:${MUTED};font-size:11px;">
           Symcio · AI Visibility Intelligence · <a href="https://symcio.tw" style="color:${MUTED};">symcio.tw</a>
           <br>
           你因在 symcio.tw 提交 Free Scan 收到此信。若非本人操作可忽略。

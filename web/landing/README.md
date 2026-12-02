@@ -87,8 +87,8 @@ npm run build        # production build
 色彩、字型、間距、元件模式見 `docs/DESIGN_SYSTEM.md`（repo root 的 `/docs`）。
 
 關鍵 tokens：
-- `ink #0a0a0a` 主背景 · `accent #c8f55a` 品牌色
-- `excellent #2dd4a0` / `good #378ADD` / `warning #fbbf24` / `danger #f87171`（BCI tier）
+- `ink #1C2A22` 主背景 · `accent #2A4D3A` 品牌色
+- `excellent #35744E` / `good #4A6FA5` / `warning #7E6133` / `danger #A14742`（BCI tier）
 - Inter + DM Mono via Google Fonts
 - Tailwind config：`tailwind.config.ts`
 

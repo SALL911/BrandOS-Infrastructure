@@ -23,10 +23,10 @@ interface HistoryRow {
 }
 
 const TIER_COLOR: Record<string, string> = {
-  excellent: "#2dd4a0",
-  good: "#378ADD",
-  warning: "#fbbf24",
-  danger: "#f87171",
+  excellent: "#35744E",
+  good: "#4A6FA5",
+  warning: "#7E6133",
+  danger: "#A14742",
 };
 
 const TIER_LABEL: Record<string, string> = {
@@ -138,8 +138,8 @@ export default async function HistoryPage() {
                           TIER_COLOR[r.tier] ?? TIER_COLOR["warning"],
                         color:
                           r.tier === "good" || r.tier === "danger"
-                            ? "#fff"
-                            : "#0a0a0a",
+                            ? "#FFFFFF"
+                            : "#1C2A22",
                       }}
                     >
                       {TIER_LABEL[r.tier] ?? r.tier}

@@ -174,41 +174,41 @@ async function generateReport(
 function renderEmailHtml(report: AuditReport): string {
   const fm = report.framework_mapping
     .map((f) => {
-      const color = f.relevance === "high" ? "#D14848" : f.relevance === "medium" ? "#D99A1F" : f.relevance === "low" ? "#3B7AD9" : "#94A29A";
-      return `<tr><td style="padding:8px 12px;border-bottom:1px solid #E5E2D9;"><strong>${f.framework}</strong></td><td style="padding:8px 12px;border-bottom:1px solid #E5E2D9;color:${color};font-weight:600;">${f.relevance.toUpperCase()}</td><td style="padding:8px 12px;border-bottom:1px solid #E5E2D9;color:#4B5563;">${f.note}</td></tr>`;
+      const color = f.relevance === "high" ? "#A14742" : f.relevance === "medium" ? "#7E6133" : f.relevance === "low" ? "#4A6FA5" : "#8A9890";
+      return `<tr><td style="padding:8px 12px;border-bottom:1px solid #D5DDD5;"><strong>${f.framework}</strong></td><td style="padding:8px 12px;border-bottom:1px solid #D5DDD5;color:${color};font-weight:600;">${f.relevance.toUpperCase()}</td><td style="padding:8px 12px;border-bottom:1px solid #D5DDD5;color:#4A5C50;">${f.note}</td></tr>`;
     })
     .join("\n");
   const actions = report.three_actions
     .map(
       (a) =>
-        `<li style="margin:12px 0;"><strong style="color:#2A4D3A;">${a.priority}. ${a.action}</strong><br><span style="color:#6B7B6F;font-size:13px;">${a.reason}</span></li>`,
+        `<li style="margin:12px 0;"><strong style="color:#2A4D3A;">${a.priority}. ${a.action}</strong><br><span style="color:#4A5C50;font-size:13px;">${a.reason}</span></li>`,
     )
     .join("\n");
 
   return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"></head>
-<body style="margin:0;padding:32px 16px;background:#F7F6F3;font-family:'IBM Plex Sans','Noto Sans TC',sans-serif;color:#1A2E22;">
-  <table width="640" cellpadding="0" cellspacing="0" border="0" align="center" style="background:#FFFFFF;border:1px solid #E5E2D9;border-radius:12px;">
+<body style="margin:0;padding:32px 16px;background:#F0F2EE;font-family:'IBM Plex Sans','Noto Sans TC',sans-serif;color:#1C2A22;">
+  <table width="640" cellpadding="0" cellspacing="0" border="0" align="center" style="background:#FFFFFF;border:1px solid #D5DDD5;border-radius:12px;">
     <tr><td style="padding:32px;">
       <p style="margin:0 0 8px;font-family:monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#2A4D3A;">Symcio · Compliance Pre-Audit</p>
-      <h1 style="margin:0 0 8px;font-size:22px;color:#1A2E22;">${report.company} · 合規曝險評估</h1>
-      <p style="margin:0 0 24px;font-family:monospace;font-size:11px;color:#6B7B6F;">${report.category} · ${report.markets.join(" / ")} · ${report.generated_at.slice(0, 10)}</p>
+      <h1 style="margin:0 0 8px;font-size:22px;color:#1C2A22;">${report.company} · 合規曝險評估</h1>
+      <p style="margin:0 0 24px;font-family:monospace;font-size:11px;color:#4A5C50;">${report.category} · ${report.markets.join(" / ")} · ${report.generated_at.slice(0, 10)}</p>
 
       <h2 style="margin:24px 0 8px;font-size:14px;color:#2A4D3A;text-transform:uppercase;letter-spacing:1px;">曝險摘要</h2>
-      <p style="margin:0 0 24px;line-height:1.7;color:#374151;">${report.exposure_summary}</p>
+      <p style="margin:0 0 24px;line-height:1.7;color:#4A5C50;">${report.exposure_summary}</p>
 
       <h2 style="margin:24px 0 8px;font-size:14px;color:#2A4D3A;text-transform:uppercase;letter-spacing:1px;">框架對照</h2>
-      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #E5E2D9;font-size:13px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #D5DDD5;font-size:13px;">
         ${fm}
       </table>
 
       <h2 style="margin:24px 0 8px;font-size:14px;color:#2A4D3A;text-transform:uppercase;letter-spacing:1px;">優先 3 個 Action</h2>
       <ol style="padding-left:20px;margin:0;">${actions}</ol>
 
-      <div style="margin-top:32px;padding:16px;border-left:4px solid #7A5C08;background:#FAFAF9;font-size:12px;color:#4B3D08;line-height:1.7;">
+      <div style="margin-top:32px;padding:16px;border-left:4px solid #7E6133;background:#FAFBF9;font-size:12px;color:#7E6133;line-height:1.7;">
         <strong>免責聲明 · Disclaimer</strong><br>${report.disclaimer}
       </div>
 
-      <p style="margin:32px 0 0;padding-top:24px;border-top:1px solid #E5E2D9;font-size:11px;color:#6B7B6F;">
+      <p style="margin:32px 0 0;padding-top:24px;border-top:1px solid #D5DDD5;font-size:11px;color:#4A5C50;">
         Symcio · BrandOS · AI 能見度的量化標準<br>
         若想討論完整實作方案,可<a href="https://www.symcio.tw/pricing" style="color:#2A4D3A;">查看方案</a>或回信至
         <a href="mailto:info@symcio.tw" style="color:#2A4D3A;">info@symcio.tw</a>

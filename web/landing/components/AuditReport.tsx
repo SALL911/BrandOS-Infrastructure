@@ -37,10 +37,10 @@ const GEO_LABELS: Record<string, string> = {
 };
 
 const ENGINES = [
-  { key: "chatgptScore", name: "ChatGPT", color: "#2dd4a0" },
-  { key: "perplexityScore", name: "Perplexity", color: "#378ADD" },
-  { key: "googleAIScore", name: "Google AI", color: "#fbbf24" },
-  { key: "claudeScore", name: "Claude", color: "#c084fc" },
+  { key: "chatgptScore", name: "ChatGPT", color: "#2A4D3A" },
+  { key: "perplexityScore", name: "Perplexity", color: "#4A6FA5" },
+  { key: "googleAIScore", name: "Google AI", color: "#7E6133" },
+  { key: "claudeScore", name: "Claude", color: "#5A8A65" },
 ] as const;
 
 function today() {
@@ -88,12 +88,12 @@ export default function AuditReport({ result }: { result: ScoringResult }) {
         angleLines: { color: "rgba(26,46,34,0.10)" },
         grid: { color: "rgba(26,46,34,0.10)" },
         ticks: {
-          color: "#6B7B6F",
+          color: "#4A5C50",
           backdropColor: "transparent",
           stepSize: 20,
         },
         pointLabels: {
-          color: "#1A2E22",
+          color: "#1C2A22",
           font: { size: 13, weight: 600 as const },
         },
       },
@@ -134,12 +134,12 @@ export default function AuditReport({ result }: { result: ScoringResult }) {
         min: 0,
         max: 100,
         grid: { color: "rgba(26,46,34,0.08)" },
-        ticks: { color: "#6B7B6F" },
+        ticks: { color: "#4A5C50" },
       },
       y: {
         grid: { display: false },
         ticks: {
-          color: "#1A2E22",
+          color: "#1C2A22",
           font: { size: 13, weight: 600 as const },
         },
       },
@@ -214,7 +214,7 @@ export default function AuditReport({ result }: { result: ScoringResult }) {
             <div
               className="relative flex h-60 w-60 items-center justify-center rounded-full"
               style={{
-                background: `conic-gradient(${tier.color} ${result.BCI}%, #EFEDE5 0)`,
+                background: `conic-gradient(${tier.color} ${result.BCI}%, #E4EAE4 0)`,
               }}
             >
               <div className="absolute inset-[14px] rounded-full bg-surface" />
@@ -446,8 +446,8 @@ export default function AuditReport({ result }: { result: ScoringResult }) {
           left: "-99999px",
           top: 0,
           width: "794px",
-          background: "#fff",
-          color: "#1A2E22",
+          background: "#FFFFFF",
+          color: "#1C2A22",
           padding: "40px",
           fontFamily: "'IBM Plex Sans', 'Noto Sans TC', sans-serif",
         }}
@@ -505,7 +505,7 @@ function PdfContent({ result }: { result: ScoringResult }) {
             fontSize: 14,
             letterSpacing: 3,
             textTransform: "uppercase",
-            color: "#666",
+            color: "#4A5C50",
             marginBottom: 64,
           }}
         >
@@ -517,18 +517,18 @@ function PdfContent({ result }: { result: ScoringResult }) {
         <div style={{ fontSize: 22, fontWeight: 600, marginBottom: 8 }}>
           {result.brandName}
         </div>
-        <div style={{ color: "#666", fontSize: 14 }}>
+        <div style={{ color: "#4A5C50", fontSize: 14 }}>
           {result.industry} · 報告日期 {today()}
         </div>
         <div
           style={{
             marginTop: 100,
             padding: 20,
-            border: "1px solid #ccc",
+            border: "1px solid #D5DDD5",
           }}
         >
           <div
-            style={{ fontSize: 12, color: "#666", letterSpacing: 1 }}
+            style={{ fontSize: 12, color: "#4A5C50", letterSpacing: 1 }}
           >
             BCI TOTAL SCORE
           </div>
@@ -536,9 +536,9 @@ function PdfContent({ result }: { result: ScoringResult }) {
             style={{ fontSize: 64, fontWeight: 700, color: "#2A4D3A" }}
           >
             {result.BCI}
-            <span style={{ fontSize: 24, color: "#666" }}>/100</span>
+            <span style={{ fontSize: 24, color: "#4A5C50" }}>/100</span>
           </div>
-          <div style={{ fontSize: 16, color: "#666" }}>
+          <div style={{ fontSize: 16, color: "#4A5C50" }}>
             評等：{tier.label}
           </div>
         </div>
@@ -700,7 +700,7 @@ function PdfContent({ result }: { result: ScoringResult }) {
               style={{
                 fontSize: 11,
                 fontWeight: 700,
-                color: "#666",
+                color: "#4A5C50",
                 marginBottom: 4,
               }}
             >
@@ -716,11 +716,11 @@ function PdfContent({ result }: { result: ScoringResult }) {
               {i + 1}. {r.title}
             </div>
             <div
-              style={{ fontSize: 13, color: "#333", marginBottom: 6 }}
+              style={{ fontSize: 13, color: "#4A5C50", marginBottom: 6 }}
             >
               {r.desc}
             </div>
-            <div style={{ fontSize: 12, color: "#1A2E22" }}>
+            <div style={{ fontSize: 12, color: "#1C2A22" }}>
               <b>行動建議：</b>
               {r.action}
             </div>
@@ -731,9 +731,9 @@ function PdfContent({ result }: { result: ScoringResult }) {
           style={{
             marginTop: 24,
             paddingTop: 16,
-            borderTop: "1px solid #ccc",
+            borderTop: "1px solid #D5DDD5",
             fontSize: 9,
-            color: "#666",
+            color: "#4A5C50",
             lineHeight: 1.6,
           }}
         >
@@ -755,7 +755,7 @@ function PdfContent({ result }: { result: ScoringResult }) {
 
 function td(): React.CSSProperties {
   return {
-    border: "1px solid #ccc",
+    border: "1px solid #D5DDD5",
     padding: "8px",
     textAlign: "left",
     fontSize: 12,

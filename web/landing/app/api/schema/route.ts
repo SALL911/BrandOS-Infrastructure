@@ -101,26 +101,26 @@ async function persistLead(input: Input): Promise<{ ok: boolean; error?: string 
 function renderEmail(input: Input, jsonLdString: string, quickStatements: string) {
   const subject = `[Symcio] ${input.brandName} 的 Schema + Wikidata 已產出`;
   const html = `
-    <div style="font-family:Inter,Noto Sans TC,sans-serif;max-width:640px;margin:0 auto;color:#0B0F19;">
-      <p style="font-family:JetBrains Mono,monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#6B7280;">
+    <div style="font-family:Inter,Noto Sans TC,sans-serif;max-width:640px;margin:0 auto;color:#1C2A22;">
+      <p style="font-family:JetBrains Mono,monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#4A5C50;">
         Symcio · AI Visibility Intelligence
       </p>
       <h1 style="font-size:22px;margin-top:8px;">${escapeHtml(input.brandName)} 的結構化資料</h1>
-      <p style="font-size:14px;color:#374151;">
+      <p style="font-size:14px;color:#4A5C50;">
         以下兩份檔案可以直接用：JSON-LD 貼進官網 &lt;head&gt;；QuickStatements 貼到
-        <a href="https://quickstatements.toolforge.org" style="color:#0B0F19;">quickstatements.toolforge.org</a>（選 v1 格式）。
+        <a href="https://quickstatements.toolforge.org" style="color:#1C2A22;">quickstatements.toolforge.org</a>（選 v1 格式）。
       </p>
       <h2 style="font-size:14px;margin-top:24px;">schema.org JSON-LD</h2>
-      <pre style="background:#0B0F19;color:#fff;padding:16px;font-size:11px;line-height:1.6;overflow:auto;">${escapeHtml(jsonLdString)}</pre>
+      <pre style="background:#1C2A22;color:#FFFFFF;padding:16px;font-size:11px;line-height:1.6;overflow:auto;">${escapeHtml(jsonLdString)}</pre>
       <h2 style="font-size:14px;margin-top:24px;">Wikidata QuickStatements</h2>
-      <pre style="background:#0B0F19;color:#fff;padding:16px;font-size:11px;line-height:1.6;overflow:auto;">${escapeHtml(quickStatements)}</pre>
-      <p style="font-size:13px;margin-top:24px;color:#374151;">
+      <pre style="background:#1C2A22;color:#FFFFFF;padding:16px;font-size:11px;line-height:1.6;overflow:auto;">${escapeHtml(quickStatements)}</pre>
+      <p style="font-size:13px;margin-top:24px;color:#4A5C50;">
         我們已把 <strong>${escapeHtml(input.brandName)}</strong> 加進 Symcio Free Scan 佇列，
         24 小時內會寄上四引擎（ChatGPT / Claude / Gemini / Perplexity）曝光快照。
       </p>
-      <p style="font-size:13px;margin-top:16px;color:#374151;">
+      <p style="font-size:13px;margin-top:16px;color:#4A5C50;">
         想解鎖 20 個產業 prompt + 改善建議 PDF？
-        <a href="https://symcio.tw/#pricing" style="color:#0B0F19;">升級 $299 AI Visibility Audit →</a>
+        <a href="https://symcio.tw/#pricing" style="color:#1C2A22;">升級 $299 AI Visibility Audit →</a>
       </p>
     </div>
   `;

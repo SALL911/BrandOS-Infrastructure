@@ -323,16 +323,16 @@ export function ComplianceAuditForm() {
         .input {
           display: block;
           width: 100%;
-          border: 1px solid #e5e2d9;
+          border: 1px solid #D5DDD5;
           border-radius: 8px;
-          background: #f7f6f3;
+          background: #F0F2EE;
           padding: 0.7rem 0.9rem;
-          color: #1a2e22;
+          color: #1C2A22;
           font-size: 0.9rem;
           transition: border-color 0.15s, box-shadow 0.15s;
         }
         .input::placeholder {
-          color: #94a29a;
+          color: #8A9890;
         }
         .input:focus {
           outline: none;
