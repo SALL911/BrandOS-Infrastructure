@@ -285,16 +285,16 @@ export function SchemaWikidataGenerator() {
         .input {
           display: block;
           width: 100%;
-          border: 1px solid #E5E2D9;
+          border: 1px solid #D5DDD5;
           border-radius: 8px;
           background: #FFFFFF;
           padding: 0.625rem 0.875rem;
-          color: #1A2E22;
+          color: #1C2A22;
           font-size: 0.875rem;
           transition: border-color 0.15s, box-shadow 0.15s;
         }
         .input::placeholder {
-          color: #94A29A;
+          color: #8A9890;
         }
         .input:focus {
           outline: none;

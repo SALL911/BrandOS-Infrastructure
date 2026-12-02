@@ -137,31 +137,31 @@ function welcomeHtml(name: string): string {
   return `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head><meta charset="UTF-8"><title>歡迎訂閱 Symcio</title></head>
-<body style="margin: 0; padding: 0; background: #F7F6F3; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; color: #1A2E22;">
-  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #F7F6F3;">
+<body style="margin: 0; padding: 0; background: #F0F2EE; font-family: 'IBM Plex Sans', 'Noto Sans TC', sans-serif; color: #1C2A22;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #F0F2EE;">
     <tr>
       <td align="center" style="padding: 48px 16px;">
-        <table width="560" cellpadding="0" cellspacing="0" border="0" style="background: #FFFFFF; border: 1px solid #E5E2D9; border-radius: 12px;">
+        <table width="560" cellpadding="0" cellspacing="0" border="0" style="background: #FFFFFF; border: 1px solid #D5DDD5; border-radius: 12px;">
           <tr>
             <td style="padding: 40px;">
               <p style="margin: 0 0 8px; font-family: monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #2A4D3A;">
                 Symcio · Welcome
               </p>
-              <h1 style="margin: 0 0 16px; font-size: 22px; font-weight: 700; color: #1A2E22;">
+              <h1 style="margin: 0 0 16px; font-size: 22px; font-weight: 700; color: #1C2A22;">
                 ${name},歡迎加入 Symcio 週報。
               </h1>
-              <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.8; color: #4B5563;">
+              <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.8; color: #4A5C50;">
                 你訂閱了 <strong>Symcio ESG × SDG 週報</strong>。每週一 09:00 (UTC+8) 寄出一封,
                 整理當週全球 ESG / SDG / TNFD / 永續財務揭露重點,
                 附 Brand Capital Index 視角(F · V · E 三軸)。
               </p>
-              <p style="margin: 0 0 24px; font-size: 14px; line-height: 1.8; color: #4B5563;">
+              <p style="margin: 0 0 24px; font-size: 14px; line-height: 1.8; color: #4A5C50;">
                 第一封週報會在下個週一寄達。在此之前,可以先看本期已上線的 5 篇:
               </p>
               <a href="https://www.symcio.tw/news" style="display: inline-block; padding: 12px 24px; background: #2A4D3A; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px;">
                 前往本期週報 →
               </a>
-              <p style="margin: 32px 0 0; padding-top: 24px; border-top: 1px solid #E5E2D9; font-size: 11px; color: #6B7B6F; line-height: 1.7;">
+              <p style="margin: 32px 0 0; padding-top: 24px; border-top: 1px solid #D5DDD5; font-size: 11px; color: #4A5C50; line-height: 1.7;">
                 Symcio · BrandOS · AI 能見度的量化標準<br>
                 退訂請回信至 <a href="mailto:info@symcio.tw?subject=Unsubscribe" style="color: #2A4D3A;">info@symcio.tw</a>
               </p>

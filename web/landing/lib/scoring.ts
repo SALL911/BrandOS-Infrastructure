@@ -374,11 +374,11 @@ export function calculateBCI(data: ScoringInput): ScoringResult {
 
 export function bciTier(score: number): Tier {
   if (score >= 80)
-    return { key: "excellent", label: "優秀", color: "#2dd4a0" };
-  if (score >= 60) return { key: "good", label: "良好", color: "#378ADD" };
+    return { key: "excellent", label: "優秀", color: "#35744E" };
+  if (score >= 60) return { key: "good", label: "良好", color: "#4A6FA5" };
   if (score >= 40)
-    return { key: "warning", label: "需改善", color: "#fbbf24" };
-  return { key: "danger", label: "危險", color: "#f87171" };
+    return { key: "warning", label: "需改善", color: "#7E6133" };
+  return { key: "danger", label: "危險", color: "#A14742" };
 }
 
 export const INDUSTRIES: Industry[] = [

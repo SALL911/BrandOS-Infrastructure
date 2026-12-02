@@ -1,6 +1,6 @@
 ---
 title: Symcio Brand Kernel
-version: 0.2.0
+version: 0.2.1
 as_of: 2026-12-02
 owner: Sall Huang
 status: active
@@ -56,7 +56,7 @@ AI 可見度只是 BCI 三軸（Financial × Visibility × ESG）之一。
 以下整段為貼進平台用的正本內容。複製時含首尾兩行標記。
 
 ```
-=== SYMCIO BRAND KERNEL v0.2 · 2026-12-02 · PUBLIC ===
+=== SYMCIO BRAND KERNEL v0.2.1 · 2026-12-02 · PUBLIC ===
 Single source of truth. Do not reinterpret, substitute, or "improve"
 any parameter below. Platform adapters may ADD restrictions; never relax.
 
@@ -154,6 +154,10 @@ and everyday analogies.
 #4A5C50 / #8A9890 / #D5DDD5 / #E4EAE4 / #F0F2EE  greys
 Status (BCI tiers): #35744E excellent · #4A6FA5 good · #7E6133 warning
                     · #A14742 danger
+Charts: three series maximum. The one exception is the four-engine AI
+visibility chart — ChatGPT #2A4D3A, Perplexity #4A6FA5, Google AI
+#7E6133, Claude #5A8A65 — which must also differ by marker shape,
+because two of the four are greens.
 Max THREE colors per composition. Brass is never a large fill and never
 a gradient. #8A9890 is non-essential metadata only — never text a
 reader must read. Forbidden: neon, lime, purple-blue tech gradients,
@@ -200,7 +204,7 @@ Reason: over-signalling reads as lifestyle brand, not infrastructure.
 Every deliverable carries: version number, as-of date, owner, and one
 limitation line. This is not decoration — it is the product thesis
 applied to ourselves.
-=== END KERNEL v0.2 ===
+=== END KERNEL v0.2.1 ===
 ```
 
 ---
@@ -210,6 +214,7 @@ applied to ourselves.
 | 版本 | 日期 | 變更 | 需重貼 Adapter |
 | --- | --- | --- | --- |
 | 0.1.0 | 2026-12-02 | 初版建立 | — |
+| 0.2.1 | 2026-12-02 | 新增四引擎圖表色票（三序列規則的唯一例外，需同時以標記形狀區分）；`web/landing` 272 處硬寫 hex 收斂為 token | 否 |
 | 0.2.0 | 2026-12-02 | 加入雙層定位（FRAME A/B）；合併 CLAUDE.md 中文禁用詞與不翻譯術語；新增 COMPARATOR RULE（類比座標限制，禁止「資料整合」類表述）；新增 AA 安全色 brassText／sageText 與 BCI 狀態色；取代 `docs/DESIGN_SYSTEM.md` v1 | 是，全部平台 |
 
 版本規則：錯字與說明補充 → patch（0.2.x）；新增禁用詞或紅線 → minor（0.3.0），
@@ -220,6 +225,7 @@ applied to ourselves.
 | 落差 | 狀態 |
 | --- | --- |
 | `web/landing` 元件層的標題仍用 sans class，未套 `font-serif` | 待做，需逐頁視覺檢查後再改 |
+| `components/auth/LoginForm.tsx` 的 Google 品牌色為刻意保留 | 不改。Google 品牌規範要求精確色值 |
 | `symcio.tw/brand` 公開頁未部署（按 CLAUDE.md §9.2 應在 `sall911/symcio` repo） | 待做 |
 | `docs/POSITIONING.md` 的「Bloomberg 資料整合」表述違反 COMPARATOR RULE | 待 owner 確認是否持有授權，否則須改寫 |
 

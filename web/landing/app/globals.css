@@ -9,8 +9,8 @@
 }
 
 html, body {
-  background: #F7F6F3;
-  color: #1A2E22;
+  background: #F0F2EE;
+  color: #1C2A22;
 }
 
 body {
@@ -25,7 +25,7 @@ a {
 
 ::selection {
   background: #2A4D3A;
-  color: #F7F6F3;
+  color: #F0F2EE;
 }
 
 /* ============ /docs markdown typography (light theme) ============ */

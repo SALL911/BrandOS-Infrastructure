@@ -62,14 +62,14 @@ function renderDigestHtml(title, intro, items, weekIso) {
     .slice(0, 10)
     .map(
       (r) => `
-      <div style="margin: 20px 0; padding: 16px; border-left: 3px solid #2A4D3A; background: #FAFAF9;">
+      <div style="margin: 20px 0; padding: 16px; border-left: 3px solid #2A4D3A; background: #FAFBF9;">
         <p style="margin: 0 0 4px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #2A4D3A;">
           ${r.category.toUpperCase()}${r.sdg_number ? ` · SDG ${r.sdg_number}` : ""}
         </p>
-        <h3 style="margin: 0 0 8px; font-size: 16px; color: #1A2E22;">
-          <a href="https://www.symcio.tw/news/${r.slug}" style="color: #1A2E22; text-decoration: none;">${r.title_zh}</a>
+        <h3 style="margin: 0 0 8px; font-size: 16px; color: #1C2A22;">
+          <a href="https://www.symcio.tw/news/${r.slug}" style="color: #1C2A22; text-decoration: none;">${r.title_zh}</a>
         </h3>
-        <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #4B5563;">${r.summary_zh.slice(0, 200)}${r.summary_zh.length > 200 ? "..." : ""}</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #4A5C50;">${r.summary_zh.slice(0, 200)}${r.summary_zh.length > 200 ? "..." : ""}</p>
         <a href="https://www.symcio.tw/news/${r.slug}" style="display: inline-block; margin-top: 8px; font-family: monospace; font-size: 11px; color: #2A4D3A; text-decoration: none;">閱讀 BCI 視角 →</a>
       </div>`,
     )
@@ -81,32 +81,32 @@ function renderDigestHtml(title, intro, items, weekIso) {
 <meta charset="UTF-8">
 <title>${title}</title>
 </head>
-<body style="margin: 0; padding: 0; background: #F7F6F3; font-family: 'IBM Plex Sans', 'Noto Sans TC', -apple-system, sans-serif; color: #1A2E22;">
-  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #F7F6F3;">
+<body style="margin: 0; padding: 0; background: #F0F2EE; font-family: 'IBM Plex Sans', 'Noto Sans TC', -apple-system, sans-serif; color: #1C2A22;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #F0F2EE;">
     <tr>
       <td align="center" style="padding: 32px 16px;">
-        <table width="600" cellpadding="0" cellspacing="0" border="0" style="background: #FFFFFF; border: 1px solid #E5E2D9; border-radius: 12px;">
+        <table width="600" cellpadding="0" cellspacing="0" border="0" style="background: #FFFFFF; border: 1px solid #D5DDD5; border-radius: 12px;">
           <tr>
             <td style="padding: 32px;">
               <p style="margin: 0 0 8px; font-family: monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #2A4D3A;">
                 Symcio · ${weekIso.toUpperCase()}
               </p>
-              <h1 style="margin: 0 0 16px; font-size: 24px; font-weight: 700; color: #1A2E22;">
+              <h1 style="margin: 0 0 16px; font-size: 24px; font-weight: 700; color: #1C2A22;">
                 ${title}
               </h1>
-              <p style="margin: 0 0 24px; font-size: 14px; line-height: 1.7; color: #4B5563;">
+              <p style="margin: 0 0 24px; font-size: 14px; line-height: 1.7; color: #4A5C50;">
                 ${intro}
               </p>
 
               ${itemsHtml}
 
-              <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #E5E2D9;">
+              <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #D5DDD5;">
                 <a href="https://www.symcio.tw/news" style="display: inline-block; padding: 12px 24px; background: #2A4D3A; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px;">
                   完整週報 →
                 </a>
               </div>
 
-              <div style="margin-top: 24px; font-size: 11px; color: #6B7B6F; line-height: 1.7;">
+              <div style="margin-top: 24px; font-size: 11px; color: #4A5C50; line-height: 1.7;">
                 <p style="margin: 0 0 8px;">
                   Symcio · BrandOS · AI 能見度的量化標準
                 </p>

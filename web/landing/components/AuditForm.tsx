@@ -377,15 +377,15 @@ export default function AuditForm() {
           width: 100%;
           padding: 12px 14px;
           background: #FFFFFF;
-          border: 1px solid #E5E2D9;
+          border: 1px solid #D5DDD5;
           border-radius: 8px;
-          color: #1A2E22;
+          color: #1C2A22;
           font-family: inherit;
           font-size: 15px;
           transition: border-color 0.15s, box-shadow 0.15s;
         }
         .form-input::placeholder {
-          color: #94A29A;
+          color: #8A9890;
         }
         .form-input:focus {
           outline: none;
