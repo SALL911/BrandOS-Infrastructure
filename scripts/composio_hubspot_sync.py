@@ -3,7 +3,7 @@ Composio × HubSpot — Lead 自動同步
 -----------------------------------
 每次執行：
 1. 從 Supabase leads 表讀出尚未同步到 HubSpot 的紀錄
-2. 透過 Composio API 呼叫 HUBSPOT_CREATE_CONTACT action
+2. 透過 Composio API 呼叫 HUBSPOT_CREATE_CONTACT tool
 3. 成功後把 notes 欄位加上 "hubspot_synced_at=<ISO ts>"
 
 辨識「未同步」的方式：notes 欄位不包含字串 "hubspot_synced"。
@@ -12,7 +12,7 @@ Composio × HubSpot — Lead 自動同步
   SUPABASE_URL
   SUPABASE_SERVICE_ROLE_KEY
   COMPOSIO_API_KEY
-  COMPOSIO_USER_ID          Composio dashboard → Settings → User ID
+  COMPOSIO_USER_ID          連結 HubSpot 時的 user_id（connected account 別名）
 
 可選：
   COMPOSIO_HUBSPOT_CONNECTION_ID   若有多個 HubSpot 連線需指定
@@ -86,9 +86,11 @@ def composio_execute_action(
     arguments: dict,
     connection_id: str | None = None,
 ) -> dict:
-    """Call Composio v3 execute endpoint.
+    """Call Composio v3 tool-execute endpoint.
 
-    Reference: https://docs.composio.dev/api/actions/execute
+    Reference: https://docs.composio.dev/reference/v3/api-reference/tools/postToolsExecuteByToolSlug
+    POST /api/v3/tools/execute/{tool_slug}
+    (舊路徑 /api/v3/actions/{action}/execute 已下線，回 404。)
     """
     body: dict = {
         "user_id": user_id,
@@ -99,7 +101,7 @@ def composio_execute_action(
 
     return _http(
         "POST",
-        f"{COMPOSIO_API}/actions/{action_name}/execute",
+        f"{COMPOSIO_API}/tools/execute/{action_name}",
         headers={
             "x-api-key": api_key,
             "Content-Type": "application/json",
@@ -110,17 +112,17 @@ def composio_execute_action(
 
 def lead_to_hubspot_args(lead: dict) -> dict:
     """Map Supabase lead row → HubSpot properties payload."""
-    return {
-        "properties": {
-            "email": lead["email"],
-            "firstname": (lead.get("name") or "").split(" ")[0] or None,
-            "lastname": " ".join((lead.get("name") or "").split(" ")[1:]) or None,
-            "company": lead.get("company"),
-            "hs_lead_status": "NEW",
-            "lifecyclestage": "lead",
-            "source_symcio": lead.get("source"),
-        }
+    properties = {
+        "email": lead["email"],
+        "firstname": (lead.get("name") or "").split(" ")[0] or None,
+        "lastname": " ".join((lead.get("name") or "").split(" ")[1:]) or None,
+        "company": lead.get("company"),
+        "hs_lead_status": "NEW",
+        "lifecyclestage": "lead",
+        "source_symcio": lead.get("source"),
     }
+    # HubSpot 拒絕 null property 值，只送有值的欄位。
+    return {"properties": {k: v for k, v in properties.items() if v is not None}}
 
 
 def main() -> int:
