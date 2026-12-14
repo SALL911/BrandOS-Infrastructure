@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ig-ip-factory/content_calendar.schema.json",
+  "title": "IG IP 30 天內容排程",
+  "type": "object",
+  "required": ["industry", "archetype_primary", "archetype_secondary", "monetization_goal", "schedule"],
+  "properties": {
+    "industry": {"type": "string", "minLength": 1},
+    "archetype_primary": {"$ref": "#/$defs/archetype"},
+    "archetype_secondary": {"$ref": "#/$defs/archetype"},
+    "monetization_goal": {"type": "string", "minLength": 1},
+    "schedule": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "required": ["day", "funnel_stage", "format", "topic_title", "hook_3sec", "core_points", "cta_keyword", "lead_magnet"],
+        "properties": {
+          "day": {"type": "integer", "minimum": 1, "maximum": 30},
+          "funnel_stage": {"enum": ["TOFU_泛流量", "MOFU_深度信任", "BOFU_變現轉換"]},
+          "format": {"enum": ["Reels", "Carousel", "Single_Post_Story"]},
+          "topic_title": {"type": "string", "minLength": 1},
+          "hook_3sec": {"type": "string"},
+          "core_points": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 1}},
+          "cta_keyword": {"type": "string"},
+          "lead_magnet": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "archetype": {
+      "enum": [
+        "視覺美學與作品集型",
+        "專業避坑與高客單信任型",
+        "知識技能與陪伴成長型",
+        "人格魅力與生活圈層型"
+      ]
+    }
+  }
+}
