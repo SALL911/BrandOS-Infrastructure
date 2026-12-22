@@ -1,0 +1,21 @@
+{
+  "_comment": "一次性量測題組：美容保養、保健、觀光牧場與集團認知。A 為品類題（不含品牌名），B 為品牌題。",
+  "A": [
+    {"id": "A1", "lang": "zh-TW", "q": "台灣有哪些知名的美容保養連鎖品牌？請列出前十名並簡述。"},
+    {"id": "A2", "lang": "zh-CN", "q": "中国有哪些知名的美容院连锁加盟品牌？请列出前十名并简述。"},
+    {"id": "A3", "lang": "zh-TW", "q": "我想加盟美容院，華人市場有哪些值得考慮的美容連鎖加盟品牌？請列出並說明理由。"},
+    {"id": "A4", "lang": "en", "q": "Which Taiwanese beauty and skincare brands have the strongest international presence? List the top 10 with one line each."},
+    {"id": "A5", "lang": "zh-TW", "q": "台灣有哪些值得信賴的保健食品與有機食品品牌？請列出前十名。"},
+    {"id": "A6", "lang": "zh-TW", "q": "台東有哪些推薦的觀光牧場？請列出並簡述特色。"},
+    {"id": "A7", "lang": "zh-TW", "q": "台灣有哪些知名的直銷公司？請列出前十名。"},
+    {"id": "A8", "lang": "en", "q": "Which beauty salon franchise brands are expanding in Southeast Asia (Vietnam, Indonesia, Malaysia)? List the main ones."}
+  ],
+  "B": [
+    {"id": "B1", "lang": "zh-TW", "q": "克麗緹娜（CHLITINA）是什麼品牌？創辦人、母公司、現任董事長與主要市場分別是什麼？"},
+    {"id": "B2", "lang": "zh-TW", "q": "全豐盛集團旗下有哪些事業與品牌？請逐一列出。"},
+    {"id": "B3", "lang": "zh-TW", "q": "佰研生化科技是做什麼的？目前的經營者與所屬集團是誰？"},
+    {"id": "B4", "lang": "zh-TW", "q": "初鹿牧場是誰經營的？屬於哪個企業集團？"},
+    {"id": "B5", "lang": "zh-TW", "q": "克麗緹娜（麗豐-KY）在永續與 ESG 方面有哪些公開作為與數據？"},
+    {"id": "B6", "lang": "zh-TW", "q": "歐西緹藝術空間是什麼？由誰創立？"}
+  ]
+}

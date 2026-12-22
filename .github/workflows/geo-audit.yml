@@ -51,23 +51,14 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run GEO audit
+      - name: Run ad-hoc AI visibility measurement (no DB write, no email)
         env:
-          # repository_dispatch 優先 > workflow_dispatch > vars > default
-          BRAND_NAME: ${{ github.event.client_payload.brand_name || github.event.inputs.brand_name || vars.BRAND_NAME || 'Symcio' }}
-          BRAND_DOMAIN: ${{ github.event.client_payload.brand_domain || github.event.inputs.brand_domain || vars.BRAND_DOMAIN }}
-          BRAND_INDUSTRY: ${{ github.event.client_payload.brand_industry || github.event.inputs.brand_industry || vars.BRAND_INDUSTRY || 'technology' }}
-          ORDER_ID: ${{ github.event.client_payload.order_id }}
-          CUSTOMER_EMAIL: ${{ github.event.client_payload.customer_email }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # 可在 Settings → Variables 覆寫模型，不必改程式
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python scripts/geo_audit.py
+        run: python scripts/aivi_adhoc.py
 
       - name: Upload report artifact
         if: always()
@@ -76,29 +67,6 @@ jobs:
           name: geo-audit-${{ github.run_id }}
           path: reports/geo-audit/
           retention-days: 30
-
-      - name: Commit report to repo
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if [ -z "$(git status --porcelain reports/)" ]; then
-            echo "No new reports to commit."
-            exit 0
-          fi
-          DATE=$(date -u +%Y%m%d)
-          BRANCH="geo-audit/${DATE}-${GITHUB_RUN_NUMBER}"
-          git config user.name  "brandos-geo-audit[bot]"
-          git config user.email "brandos-geo-audit@users.noreply.github.com"
-          git checkout -b "$BRANCH"
-          git add reports/
-          git commit -m "[geo-audit] 每日可見度測試 ${DATE}"
-          git push -u origin "$BRANCH"
-          gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --draft \
-            --title "[geo-audit] 每日可見度測試 (${DATE})" \
-            --body "自動產生的 GEO 可見度報告，請人工審核 avg_score 與趨勢後合併。"
 
       - name: Summary
         if: always()
