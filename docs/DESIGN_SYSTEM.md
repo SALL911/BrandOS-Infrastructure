@@ -1,3 +1,18 @@
+> **⚠ 已於 2026-12-02 停用（v0.2.0 起）**
+>
+> 本文件記載的是一套**深色底 + 螢光萊姆 `#c8f55a` + Inter** 的設計系統，
+> 與 `web/landing/tailwind.config.ts` 實際使用的配色早已不一致，
+> 且 Inter 與 neon 色系已被 `brand/kernel.md` 明文禁用。
+>
+> **正本已移至：**
+> - `brand/kernel.md` — 品牌規範正本（色彩、字體、版面、文案聲音、法務紅線）
+> - `brand/tokens.json` — 機器可讀 token，Tailwind 與 Figma 的唯一來源
+> - `brand/README.md` — 設計師入口與已知缺口清單
+>
+> 本文件僅保留作為歷史紀錄，請勿據此設計。
+
+---
+
 # Symcio BrandOS — Design System v1
 
 > 對應 Tailwind 設定：`web/landing/tailwind.config.ts`
